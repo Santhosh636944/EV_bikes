@@ -1,0 +1,636 @@
+/* ROSE EV AMPERE — Dark Black, Charcoal, White, Cyan & Teal Theme */
+.ampere-zone {
+  --amp-black: #0b0e12;
+  --amp-charcoal: #141920;
+  --amp-charcoal-card: #192029;
+  --amp-white: #f7f9fb;
+  --amp-silver: #c2ccd6;
+  --amp-muted: #8896a6;
+  --amp-cyan: #22d3ee;
+  --amp-teal: #14b8a6;
+  --amp-border: rgba(34, 211, 238, 0.18);
+  --amp-border-soft: rgba(247, 249, 251, 0.12);
+
+  background-color: var(--amp-black);
+  color: var(--amp-white);
+}
+
+.ampere-section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  border-bottom: 1px solid var(--amp-border-soft);
+  overflow: hidden;
+}
+
+.ampere-section--charcoal {
+  background-color: var(--amp-charcoal);
+}
+
+.ampere-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amp-cyan);
+}
+
+.ampere-claim-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 184, 166, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: var(--amp-cyan);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ampere-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.ampere-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+  max-width: 22ch;
+}
+
+.ampere-subtitle {
+  margin-top: 0.45rem;
+  font-size: var(--text-base);
+  color: var(--amp-silver);
+  max-width: 56ch;
+}
+
+/* Filter Pills — Mobile-First Thumb-Friendly */
+.ampere-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.ampere-filter-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: rgba(25, 32, 41, 0.75);
+  border: 1px solid var(--amp-border-soft);
+  color: var(--amp-silver);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-expo);
+}
+
+.ampere-filter-btn--active {
+  background: var(--color-electric-green);
+  border-color: var(--color-electric-green);
+  color: var(--color-black);
+}
+
+/* Product Showcase Grid */
+.ampere-products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .ampere-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .ampere-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ampere-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: linear-gradient(165deg, #171d26 0%, #0d1117 100%);
+  border: 1px solid var(--amp-border-soft);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-expo),
+    border-color var(--duration-base) var(--ease-expo),
+    box-shadow var(--duration-base) var(--ease-expo);
+}
+
+.ampere-product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--amp-cyan);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 32px rgba(34, 211, 238, 0.12);
+}
+
+.ampere-product-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 55%, rgba(20, 184, 166, 0.25), #0b0e12 72%);
+  overflow: hidden;
+}
+
+.ampere-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 0.75rem;
+  transition: transform var(--duration-slow) var(--ease-expo);
+}
+
+.ampere-product-card:hover .ampere-product-img {
+  transform: scale(1.04);
+}
+
+.ampere-product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem;
+  flex: 1;
+}
+
+.ampere-product-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ampere-product-name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--amp-white);
+}
+
+.ampere-product-tagline {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--amp-cyan);
+}
+
+.ampere-bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--amp-silver);
+}
+
+.ampere-bullet-list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.ampere-bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--amp-cyan), var(--amp-teal));
+}
+
+.ampere-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.ampere-btn-specs,
+.ampere-btn-enquire {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ampere-btn-specs {
+  background: transparent;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--amp-cyan);
+}
+
+.ampere-btn-enquire {
+  background: var(--color-electric-green);
+  border: 1px solid var(--color-electric-green);
+  color: var(--color-black);
+}
+
+.ampere-footnote {
+  font-size: 0.7rem;
+  color: var(--amp-muted);
+}
+
+/* Comparison Table Wrapper */
+.ampere-compare-wrap {
+  margin-top: 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--amp-border-soft);
+  background: rgba(20, 25, 32, 0.85);
+  overflow-x: auto;
+}
+
+.ampere-compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ampere-compare-table th,
+.ampere-compare-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(247, 249, 251, 0.08);
+}
+
+.ampere-compare-table th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amp-cyan);
+  background: rgba(11, 14, 18, 0.65);
+}
+
+/* Engineering Section */
+.ampere-eng-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ampere-eng-layout {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+}
+
+.ampere-eng-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.ampere-eng-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(11, 14, 18, 0.72);
+  border: 1px solid var(--amp-border-soft);
+}
+
+.ampere-eng-index {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--amp-cyan);
+  letter-spacing: 0.12em;
+}
+
+.ampere-eng-card-title {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.ampere-rider-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--amp-border);
+  background: var(--amp-black);
+}
+
+.ampere-rider-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ampere-rider-caption {
+  padding: 1rem 1.25rem;
+  background: var(--amp-charcoal-card);
+  font-size: var(--text-xs);
+  color: var(--amp-silver);
+  border-top: 1px solid var(--amp-border-soft);
+}
+
+/* Technology Showcase */
+.ampere-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.15rem;
+}
+
+.ampere-tech-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--amp-charcoal-card);
+  border: 1px solid var(--amp-border-soft);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-expo),
+    border-color var(--duration-base) var(--ease-expo);
+}
+
+.ampere-tech-card:hover,
+.ampere-tech-card--active {
+  transform: translateY(-3px);
+  border-color: var(--amp-cyan);
+}
+
+.ampere-tech-media {
+  aspect-ratio: 16 / 10;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.ampere-tech-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ampere-tech-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ampere-tech-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--amp-white);
+  line-height: 1.05;
+}
+
+.ampere-tech-card--active .ampere-tech-title {
+  color: var(--amp-cyan);
+}
+
+/* Genuine Components & Spare Parts */
+.ampere-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+}
+
+.ampere-comp-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--amp-charcoal-card);
+  border: 1px solid var(--amp-border-soft);
+  overflow: hidden;
+}
+
+.ampere-comp-media {
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem;
+}
+
+.ampere-comp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ampere-comp-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ampere-comp-partno {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amp-cyan);
+}
+
+.ampere-comp-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ampere-comp-desc {
+  font-size: var(--text-xs);
+  color: var(--amp-silver);
+  line-height: 1.5;
+}
+
+/* Brand Trust */
+.ampere-trust-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.12), rgba(11, 14, 18, 0.92));
+  border: 1px solid var(--amp-border);
+}
+
+@media (min-width: 960px) {
+  .ampere-trust-box {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}
+
+.ampere-trust-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ampere-trust-statement {
+  font-size: clamp(1.05rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--amp-white);
+  max-width: 66ch;
+}
+
+.ampere-trust-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--amp-border-soft);
+}
+
+.ampere-trust-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  font-weight: 800;
+  color: var(--amp-cyan);
+  line-height: 1;
+}
+
+.ampere-trust-label {
+  margin-top: 0.35rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amp-silver);
+}
+
+.ampere-towing-banner {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--amp-border-soft);
+}
+
+.ampere-towing-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Specification Modal */
+.ampere-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.ampere-modal {
+  width: min(100%, 760px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  background: #141920;
+  border: 1px solid var(--amp-border);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--amp-white);
+}
+
+.ampere-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ampere-modal-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--amp-border-soft);
+  background: rgba(247, 249, 251, 0.08);
+  color: var(--amp-white);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ampere-modal-media {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: #0b0e12;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.ampere-modal-gallery-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ampere-modal-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.ampere-modal-spec-item {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: #0b0e12;
+  border: 1px solid var(--amp-border-soft);
+}
+
+.ampere-modal-spec-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amp-muted);
+}
+
+.ampere-modal-spec-val {
+  margin-top: 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--amp-white);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ampere-product-card:hover,
+  .ampere-tech-card:hover {
+    transform: none;
+  }
+}
